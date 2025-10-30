@@ -37,7 +37,7 @@ def resource_path(relative_path):
     return os.path.join(base_path, relative_path)
 
 # set fonts
-pyglet.font.add_file(resource_path("fonts\\Ubuntu-Bold.ttf"))
+pyglet.font.add_file(resource_path("fonts/Ubuntu-Bold.ttf"))
 normal_font = ("Ubuntu", 12)
 big_font = ("Ubuntu", 24)
 title_font = ("Ubuntu", 46)
