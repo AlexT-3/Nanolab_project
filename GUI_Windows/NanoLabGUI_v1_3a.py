@@ -1793,31 +1793,31 @@ def load_data_results_frame():
 	    fig = Figure(figsize = (6, 4), dpi = 100) 
 
 	    # list of squares 
-	    y = [i**2 for i in range(101)] 
+y = [i**2 for i in range(101)] 
 
 	    # adding the subplot 
-	    plot1 = fig.add_subplot(111) 
+plot1 = fig.add_subplot(111) 
 
 	    # plotting the graph 
-	    plot1.plot(y) 
+plot1.plot(y) 
 
 	    # creating the Tkinter canvas containing the Matplotlib figure
-	    canvas = FigureCanvasTkAgg(fig, master = data_results_frame)    
-	    canvas.draw() 
+canvas = FigureCanvasTkAgg(fig, master = data_results_frame)    
+canvas.draw() 
 
 	    # placing the canvas on the Tkinter window 
-	    canvas.get_tk_widget().grid(row=2, columnspan=4, column=1) 
+canvas.get_tk_widget().grid(row=2, columnspan=4, column=1) 
 
 	    # creating the Matplotlib toolbar 
-	    toolbar = NavigationToolbar2Tk(canvas, data_results_frame)
-	    toolbar.config() 
-	    toolbar.update() 
+toolbar = NavigationToolbar2Tk(canvas, data_results_frame)
+toolbar.config() 
+toolbar.update() 
 
 	    # placing the toolbar on the Tkinter window 
-	    toolbar.grid(row=1, columnspan=1, column=2, sticky="w")
+toolbar.grid(row=1, columnspan=1, column=2, sticky="w")
 
 	# create update button widget
-	tk.Button(
+tk.Button(
 		data_results_frame,
 		text="Update",
 		font=normal_font,
@@ -1831,7 +1831,7 @@ def load_data_results_frame():
 		command=load_graph(), # update the graph
 		).grid(row=1, column=1, sticky="w", padx="5", pady="3")
 
-	"""
+"""
 	# Dropdown to choose kind of graph
 	def show_graph_new(): 
 		print(clicked.get())
@@ -1860,7 +1860,7 @@ def load_data_results_frame():
 	"""
 
 	# set frame in window
-	data_results_frame.grid(rowspan=4, columnspan=8, row=1, column=0, sticky="nesw")
+data_results_frame.grid(rowspan=4, columnspan=8, row=1, column=0, sticky="nesw")
 	# print("data results loaded")
 
 def load_error():
