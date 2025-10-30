@@ -26,6 +26,12 @@ from matplotlib.backends.backend_tkagg import (FigureCanvasTkAgg, NavigationTool
 import numpy as np
 from pathlib import Path
 
+# --- safe initial values for shared objects 
+arduino = None        # will hold serial.Serial instance once connected
+rfr_widget = None     # refresh button (created later)
+fig = None            # matplotlib Figure (created later if used)
+comp_chks = []
+
 def resource_path(relative_path):
     """ Get absolute path to resource, works for dev and for PyInstaller """
     try:
@@ -86,13 +92,15 @@ def findard():
 			if "CH340" in p[1] and ardname in p[1]: # Looks for "CH340" and "COM#"
 				print (f"Found Arduino on {ardname}")
 				logf.write(f"GUI: Found Arduino on {ardname}\n")
-				rfr_widget.grid(row=0, columnspan=1, column=2, sticky="se", padx="0", pady="0")
+				if rfr_widget is not None:
+    				rfr_widget.grid(row=0, columnspan=1, column=2, sticky="se", padx="0", pady="0")
 				int1 = 9 # Causes loop to end
 
 			if int1 == 8:
 				port = "not found"
 				print ("Arduino not found!")
-				rfr_widget.grid(row=0, columnspan=1, column=2, sticky="se", padx="0", pady="0")
+				if rfr_widget is not None:
+    				rfr_widget.grid(row=0, columnspan=1, column=2, sticky="se", padx="0", pady="0")
 
 			int1 = int1 + 1
 
@@ -1815,6 +1823,9 @@ toolbar.update()
 
 	    # placing the toolbar on the Tkinter window 
 toolbar.grid(row=1, columnspan=1, column=2, sticky="w")
+
+def load_graph():
+    print("Graph updating... (placeholder)")
 
 	# create update button widget
 tk.Button(
